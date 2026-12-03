@@ -67,6 +67,19 @@ h1,h2,h3{font-family:var(--f-d);letter-spacing:-.02em}
 .home-lead{margin:0;color:var(--muted);font-size:1.05rem}
 .about-copy,.contact-card,form{border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(236,235,245,.07),rgba(236,235,245,.02));-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
 .about-copy{padding:clamp(24px,4vw,40px);max-width:860px}.about-copy p{color:#cfd0e2;font-size:1.05rem}.about-copy p:last-of-type{margin-bottom:0}
+.about-grid{display:grid;gap:24px}
+.edu-card h3{margin:0 0 28px;font-size:1.5rem}
+.edu-card p{margin-bottom:1em}
+.timeline{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.timeline li{position:relative;display:grid;gap:3px;align-content:start;padding:28px 18px 0 0}
+.timeline li::before{content:"";position:absolute;top:6px;left:18px;right:6px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(var(--a),.55),rgba(var(--b),.55))}
+.timeline li:last-child::before{display:none}
+.timeline li::after{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+.timeline li.is-current::after{background:linear-gradient(135deg,var(--accent),var(--accent-2));border-color:transparent;box-shadow:0 0 0 4px rgba(var(--a),.22),0 0 18px rgba(var(--a),.6)}
+.tl-stage{color:var(--muted);font-size:.82rem}
+.tl-name{font:600 1rem/1.3 var(--f-d);color:var(--text)}
+.tl-meta{color:var(--muted);font-size:.88rem}
+@media(max-width:640px){.timeline{grid-template-columns:1fr}.timeline li{padding:0 0 26px 34px}.timeline li:last-child{padding-bottom:0}.timeline li::before{top:16px;bottom:-4px;left:6px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,rgba(var(--a),.55),rgba(var(--b),.55))}.timeline li::after{top:2px}}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .tag{padding:6px 12px;border:1px solid rgba(var(--a),.4);border-radius:6px;color:var(--text);background:rgba(var(--a),.1);font:500 .74rem var(--f-m);text-transform:uppercase;letter-spacing:.06em}
 .work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -553,10 +566,7 @@ figcaption{font:500 .7rem var(--f-m)!important;letter-spacing:.14em!important}.s
 <div class="view" id="v-home" data-view="home" data-title="iCreate | Ivan Portfolio">
     <section class="home-hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <h1 id="hero-title">Crafting Experiences Beyond Games</h1>
-        <p class="hero-tagline">
-          A home for everything I Create
-        </p>
+        <h1 id="hero-title">A home for everything Ivan creates</h1>
         <div class="hero-actions">
           <a class="button primary" href="#works">View Works</a>
           <a class="button" href="#about">Meet Ivan</a>
@@ -569,9 +579,6 @@ figcaption{font:500 .7rem var(--f-m)!important;letter-spacing:.14em!important}.s
       <div class="section-inner">
         <div class="home-head">
           <h2 id="about-title">About Me</h2>
-          <p class="home-lead">
-            A designer focused on mechanics that are easy to read, satisfying to master, and memorable long after the screen fades.
-          </p>
         </div>
 
         <div class="about-grid">
@@ -585,10 +592,43 @@ figcaption{font:500 .7rem var(--f-m)!important;letter-spacing:.14em!important}.s
             <div class="tags" aria-label="Interests and skills">
               <span class="tag">Game Systems</span>
               <span class="tag">Level Design</span>
-              <span class="tag">Asset Production</span>
-              <span class="tag">Texturing</span>
               <span class="tag">Prototyping</span>
+              <span class="tag">Testing</span>
+              <span class="tag">Documentation</span>
             </div>
+          </div>
+
+          <div class="about-copy edu-card" id="education">
+            <h3>Education</h3>
+            <ol class="timeline" aria-label="Education timeline">
+              <li>
+                <span class="tl-stage">Schooling</span>
+                <span class="tl-name">The Bishop’s School, Camp</span>
+                <span class="tl-meta">Pune, up to Grade 10</span>
+              </li>
+              <li>
+                <span class="tl-stage">Junior college</span>
+                <span class="tl-name">Modern College</span>
+                <span class="tl-meta">Pune, Arts</span>
+              </li>
+              <li class="is-current">
+                <span class="tl-stage">College, present</span>
+                <span class="tl-name">Whistling Woods International</span>
+                <span class="tl-meta">Mumbai, Game Design</span>
+              </li>
+            </ol>
+            <p>
+              My academic journey began at The Bishop’s School, Camp, Pune, where I completed my schooling up to Grade 10. I went on to pursue Arts at Modern College, Pune, which allowed me to explore my creative interests further.
+            </p>
+            <p>
+              With an interest in design, I appeared for both the NID and UCEED entrance examinations, securing an AIR of 365 in NID and 800 in UCEED. This eventually led me to Whistling Woods International, Mumbai, where I am currently pursuing Game Design.
+            </p>
+            <p>
+              I chose to study in Mumbai for its growing game development ecosystem, industry exposure, and opportunities to connect with people working across different areas of game production. I see college as an opportunity not just to learn the craft, but to understand the industry and discover where I can contribute to it.
+            </p>
+            <p>
+              Looking ahead, I aspire to become an independent game developer, with the ability to contribute across multiple aspects of game production rather than confining myself to a single discipline. I want to build games, experiment with ideas, and bring together different creative and technical skills to make them happen.
+            </p>
           </div>
         </div>
       </div>
