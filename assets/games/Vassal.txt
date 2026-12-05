@@ -1,3 +1,3 @@
 VASSAL
-A roguelite, forest-themed, combo customization game
+An isometric roguelite, forest-themed, combo customization game
 Across a seven-week development run, I worked on both gameplay systems and narrative/art elements for Vassal. On the systems and combat side, I built the enemy AI, a teleportation mechanic using a dissolve shader, a modular combo system, hub camera lerping, and the dialogue system. I also shaped the worldbuilding, character backstories and archetypes, and dialogues, while helping out with skill tree visuals, UI icons, foliage sprites, and final character sprites.
