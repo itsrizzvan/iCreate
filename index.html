@@ -1443,7 +1443,7 @@ html[data-theme="light"] .analysis-media::after { color: rgba(255,255,255,.72); 
 }
 </style>
 
-\n<style id="final-interaction-polish">
+<style id="final-interaction-polish">
 /* Final refinement: generous tap targets, calmer rhythm and consistent micro-interactions. */
 :root { scroll-padding-top: 112px; }
 body { text-rendering: optimizeLegibility; }
@@ -1549,6 +1549,132 @@ body { text-rendering: optimizeLegibility; }
 }
 </style>
 
+<style id="theme-harmony">
+/* ============================================================
+   One colour story for both themes.
+   Night  : ink-navy sky, violet + cyan light (the original identity).
+   Day    : warm ivory paper, deep-ink type, the same violet + teal in deeper tones.
+   Pages shift their pair slightly (art = rose + violet) so every pair still belongs together.
+   ============================================================ */
+
+/* ---------- shared fixes ---------- */
+.crumb{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;line-height:1.2}
+.sub .eyebrow{display:block}
+
+/* per-page accent pair must follow the page, not just the root */
+body{--accent:rgb(var(--a));--accent-2:rgb(var(--b))}
+
+/* ---------- DARK ---------- */
+html[data-theme="dark"] body[data-view="art"],
+html[data-theme="dark"] body[data-view="superhero"],
+html[data-theme="dark"] body[data-view="house-of-the-dragon"],
+html[data-theme="dark"] body[data-view="dystopian-india"]{--a:240,104,176;--b:167,139,250}
+html[data-theme="dark"] .crumb{background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .w2{--image:linear-gradient(120deg,rgba(99,102,241,.82),transparent 40%),radial-gradient(circle at 72% 72%,rgba(217,70,239,.5),transparent 34%),linear-gradient(145deg,#0f0e24,#251f45)}
+html[data-theme="dark"] .sub .c3,html[data-theme="dark"] .a3{--art:linear-gradient(125deg,rgba(168,85,247,.72),transparent 38%),radial-gradient(circle at 74% 68%,rgba(61,232,255,.58),transparent 30%),linear-gradient(145deg,#100f26,#211f44)}
+html[data-theme="dark"] .theme-toggle{color:#f2d68f}
+
+/* ---------- LIGHT ---------- */
+html[data-theme="light"]{
+  --bg:#f6f3ec; --text:#262b3d; --muted:#5f687c; --line:rgba(38,43,61,.13);
+  --a:104,80,222; --b:10,126,150;
+  --surface:rgba(255,253,249,.84); --surface-strong:rgba(255,254,251,.97); --surface-soft:rgba(240,239,247,.8);
+  background:#f6f3ec;
+}
+html[data-theme="light"] body[data-view="art"],
+html[data-theme="light"] body[data-view="superhero"],
+html[data-theme="light"] body[data-view="house-of-the-dragon"],
+html[data-theme="light"] body[data-view="dystopian-india"]{--a:188,62,126;--b:104,80,222}
+html[data-theme="light"] body[data-view="games"],
+html[data-theme="light"] body[data-view="game-systems"],
+html[data-theme="light"] body[data-view="game-analysis-documentation"]{--a:10,126,150;--b:104,80,222}
+
+/* sky: ivory with a lavender dawn up top and a cool aqua haze below */
+html[data-theme="light"] .stage{
+  background:
+    radial-gradient(ellipse 56% 58% at 100% 0%,rgba(200,186,255,.46),transparent 76%),
+    radial-gradient(ellipse 46% 52% at 0% 100%,rgba(166,222,230,.42),transparent 76%),
+    linear-gradient(160deg,#f8f5ef 0%,#f5f3f0 55%,#f1f3f6 100%);
+}
+html[data-theme="light"] .stage::before{
+  background:radial-gradient(circle at 90% 8%,rgba(255,226,170,.30),transparent 30rem),radial-gradient(circle at 8% 92%,rgba(120,150,210,.14),transparent 32rem);
+  filter:blur(40px);opacity:.85;
+}
+html[data-theme="light"] .orb{background:radial-gradient(circle at 35% 30%,rgba(var(--b),.30),rgba(var(--a),.16) 55%,transparent 70%)}
+html[data-theme="light"] .home-hero h1{background-image:linear-gradient(112deg,#262b3d 8%,#4a3fb8 56%,#0a7e96 100%);color:transparent;-webkit-text-fill-color:transparent}
+
+/* navigation + buttons: deep ink with violet/teal moments */
+html[data-theme="light"] .nav-links a::after{background:linear-gradient(90deg,rgb(var(--a)),rgb(var(--b)))}
+html[data-theme="light"] .nav-links a:hover,
+html[data-theme="light"] .nav-links a.is-active{color:#262b3d;background:rgba(var(--a),.09)}
+html[data-theme="light"] .cta{background:#2b3047;color:#fffdf8;box-shadow:0 6px 16px rgba(43,48,71,.18)}
+html[data-theme="light"] .cta:hover{background:rgb(var(--a));color:#fff}
+html[data-theme="light"] .button{color:#3a4159;border-color:rgba(38,43,61,.17)}
+html[data-theme="light"] .button.primary,
+html[data-theme="light"] .submit,
+html[data-theme="light"] .play-btn.primary{
+  color:#fff;background:linear-gradient(120deg,rgb(var(--a)),rgb(var(--b)));
+  box-shadow:0 8px 22px rgba(var(--a),.24);
+}
+html[data-theme="light"] .play-btn{color:#3a4159;background:#ebe9f3}
+html[data-theme="light"] .theme-toggle{color:#a8731a;background:rgba(255,253,249,.92);border-color:rgba(140,100,30,.22)}
+html[data-theme="light"] .back-to-top{color:rgb(var(--a));border-color:rgba(var(--a),.3)}
+
+/* small text accents all use the page's own pair */
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .work-kicker,
+html[data-theme="light"] .lb-kicker,
+html[data-theme="light"] .analysis-kicker,
+html[data-theme="light"] .analysis-speed-value,
+html[data-theme="light"] .download-line a,
+html[data-theme="light"] .contact-links a:hover{color:rgb(var(--a))}
+html[data-theme="light"] .copy-email{color:rgb(var(--a));background:rgba(var(--a),.08);border-color:rgba(var(--a),.28)}
+html[data-theme="light"] .copy-email:hover{color:#fff;background:rgb(var(--a))}
+html[data-theme="light"] .tag{color:#3d3a85;background:rgba(var(--a),.09);border-color:rgba(var(--a),.26)}
+html[data-theme="light"] .crumb{color:#4d5670;background:rgba(255,253,249,.8);border-color:rgba(38,43,61,.14)}
+html[data-theme="light"] .crumb:hover{color:rgb(var(--a));background:#fff}
+html[data-theme="light"] .analysis-genre{color:#3d3a85}
+html[data-theme="light"] .tile.revealed,
+html[data-theme="light"] .tile.matched{color:#262b3d;background:linear-gradient(135deg,rgba(var(--a),.30),rgba(var(--b),.30));border-color:rgba(var(--a),.4)}
+html[data-theme="light"] .tile{background:rgba(var(--a),.07)}
+
+/* portfolio + art cards: soft pastel washes instead of grey veils */
+html[data-theme="light"] .w1{--image:radial-gradient(circle at 22% 24%,rgba(146,118,255,.55),transparent 40%),radial-gradient(circle at 82% 30%,rgba(86,200,216,.48),transparent 38%),linear-gradient(145deg,#f5f1ff,#e8f4f7)}
+html[data-theme="light"] .w2{--image:radial-gradient(circle at 20% 22%,rgba(255,164,150,.52),transparent 40%),radial-gradient(circle at 80% 74%,rgba(168,128,255,.46),transparent 40%),linear-gradient(145deg,#fff3ef,#f1ecfb)}
+html[data-theme="light"] .w3{--image:repeating-linear-gradient(115deg,rgba(60,64,140,.07) 0 1px,transparent 1px 18px),radial-gradient(circle at 50% 34%,rgba(64,186,208,.50),transparent 40%),linear-gradient(160deg,#eef8fb,#e9ecfa)}
+html[data-theme="light"] .work-card{background:#f7f5f0;border-color:rgba(38,43,61,.14)}
+html[data-theme="light"] .work-card::before{background:var(--image);opacity:1}
+html[data-theme="light"] .work-card.has-scrub{background:var(--image),#f7f5f0}
+html[data-theme="light"] .work-card > .work-content::before{background:linear-gradient(to bottom,transparent,rgba(251,249,244,.93) 62%)}
+
+html[data-theme="light"] .sub .c1,html[data-theme="light"] .a1,html[data-theme="light"] .grid-art .c1{--art:radial-gradient(circle at 30% 24%,rgba(146,118,255,.55),transparent 40%),radial-gradient(circle at 72% 72%,rgba(110,200,225,.36),transparent 36%),linear-gradient(145deg,#f4f0ff,#e7eefb)}
+html[data-theme="light"] .sub .c2,html[data-theme="light"] .a2{--art:radial-gradient(circle at 70% 28%,rgba(86,196,226,.55),transparent 40%),linear-gradient(150deg,#eaf6fa,#e9eafb)}
+html[data-theme="light"] .sub .c3,html[data-theme="light"] .a3{--art:linear-gradient(125deg,rgba(255,172,152,.58),transparent 40%),radial-gradient(circle at 74% 68%,rgba(168,128,255,.46),transparent 34%),linear-gradient(145deg,#fff2ee,#f1ecfb)}
+html[data-theme="light"] .sub .c4,html[data-theme="light"] .a4,html[data-theme="light"] .grid-art .c4{--art:repeating-linear-gradient(90deg,rgba(60,64,140,.07) 0 1px,transparent 1px 22px),radial-gradient(circle at 26% 24%,rgba(146,118,255,.52),transparent 36%),linear-gradient(160deg,#eef0fb,#e6f1f5)}
+html[data-theme="light"] .sub .card{background:var(--art,linear-gradient(145deg,#f4f0ff,#e7eefb));border-color:rgba(38,43,61,.14);box-shadow:0 10px 28px rgba(67,70,110,.08)}
+html[data-theme="light"] .sys-card{background:var(--art,linear-gradient(145deg,#f4f0ff,#e7eefb));border-color:rgba(38,43,61,.14);box-shadow:0 12px 32px rgba(67,70,110,.10)}
+html[data-theme="light"] .sub .card:hover,
+html[data-theme="light"] .sys-card:hover,
+html[data-theme="light"] .work-card:hover{border-color:rgba(var(--a),.5)}
+
+html[data-theme="light"] .sub .hero .intro,
+html[data-theme="light"] .sub .hero.is-long .intro,
+html[data-theme="light"] .sub .hero.is-compact .intro{color:#4f5870}
+
+/* ---------- Reaction test: red = wait, green = go (both themes) ---------- */
+html[data-theme] .reaction-pad.ready{
+  color:#fff;background:linear-gradient(135deg,#b91c1c,#ef4444);border-color:rgba(239,68,68,.7);
+  text-shadow:0 1px 10px rgba(80,0,0,.35);
+}
+html[data-theme] .reaction-pad.go{
+  color:#052e16;background:linear-gradient(135deg,#22c55e,#86efac);border-color:rgba(34,197,94,.8);
+  text-shadow:none;font-weight:600;
+}
+html[data-theme="dark"] .reaction-pad.early{color:#fecaca;background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.45)}
+html[data-theme="dark"] .reaction-pad.done{color:#bbf7d0;background:rgba(34,197,94,.14);border-color:rgba(34,197,94,.45)}
+html[data-theme="light"] .reaction-pad.early{color:#991b1b;background:rgba(239,68,68,.10);border-color:rgba(220,38,38,.4)}
+html[data-theme="light"] .reaction-pad.done{color:#166534;background:rgba(34,197,94,.12);border-color:rgba(22,163,74,.4)}
+</style>
 </head>
 <body data-view="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -1612,7 +1738,7 @@ body { text-rendering: optimizeLegibility; }
       </button>
     </nav>
   </header>
-\n  <!-- Pages are <div class="view" data-view="slug"> blocks; link to them with <a href="#slug">. Background videos live in assets/video/ (hero.mp4, ink.mp4, grid.mp4) and are optional. -->
+  <!-- Pages are <div class="view" data-view="slug"> blocks; link to them with <a href="#slug">. Background videos live in assets/video/ (hero.mp4, ink.mp4, grid.mp4) and are optional. -->
   <main id="main">
 <div class="view" id="v-home" data-view="home" data-title="iCreate | Ivan Portfolio">
     <section class="home-hero" aria-labelledby="hero-title">
@@ -3352,7 +3478,7 @@ const arena = document.getElementById('target-arena');
       if (reactionState === 'waiting') {
         clearTimeout(reactionTimeout);
         reactionState = 'idle';
-        reactionPad.className = 'reaction-pad';
+        reactionPad.className = 'reaction-pad early';
         reactionPad.textContent = 'Too early. Press Start again.';
         return;
       }
@@ -3362,7 +3488,7 @@ const arena = document.getElementById('target-arena');
         reactionLast.textContent = elapsed + 'ms';
         reactionBest.textContent = bestTime + 'ms';
         reactionState = 'idle';
-        reactionPad.className = 'reaction-pad';
+        reactionPad.className = 'reaction-pad done';
         reactionPad.textContent = 'Nice. Press Start to retry.';
       }
     });
