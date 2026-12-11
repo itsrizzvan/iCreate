@@ -1443,6 +1443,112 @@ html[data-theme="light"] .analysis-media::after { color: rgba(255,255,255,.72); 
 }
 </style>
 
+\n<style id="final-interaction-polish">
+/* Final refinement: generous tap targets, calmer rhythm and consistent micro-interactions. */
+:root { scroll-padding-top: 112px; }
+body { text-rendering: optimizeLegibility; }
+.site-header { z-index: 60; }
+.nav {
+  min-height: 62px;
+  box-shadow: 0 10px 34px rgba(0,0,0,.16);
+  transition: background .35s ease, border-color .35s ease, box-shadow .35s ease, backdrop-filter .35s ease;
+}
+.nav-links a { min-height: 40px; display: inline-flex; align-items: center; }
+.nav-links a:focus-visible, .contact-links a:focus-visible { outline-offset: 3px; }
+
+/* The visible bulb stays small; the actual button target is a comfortable 50px. */
+.theme-toggle {
+  position: relative;
+  z-index: 4;
+  isolation: isolate;
+  flex: 0 0 50px;
+  width: 50px;
+  min-width: 50px;
+  height: 50px;
+  min-height: 50px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border: 1px solid currentColor;
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(.88);
+  transition: opacity .22s ease, transform .28s ease;
+  pointer-events: none;
+}
+.theme-toggle::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, rgba(245,205,116,.16), transparent 72%);
+  opacity: 0;
+  transition: opacity .25s ease;
+  pointer-events: none;
+}
+.theme-toggle svg { position: relative; z-index: 1; width: 21px; height: 21px; pointer-events: none; }
+.theme-toggle:hover::before, .theme-toggle:focus-visible::before { opacity: .44; transform: scale(1); }
+.theme-toggle:hover::after, .theme-toggle:focus-visible::after { opacity: 1; }
+.theme-toggle:active { transform: scale(.94); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 5px; }
+
+/* Larger touch controls without squeezing the mobile navigation. */
+@media (max-width: 860px) {
+  .nav { min-height: 60px; gap: 8px; }
+  .nav .cta { order: 0; margin-left: auto; min-height: 38px; }
+  .nav .nav-toggle { order: 1; flex: 0 0 44px; width: 44px; height: 44px; min-height: 44px; }
+  .nav .theme-toggle { order: 2; flex: 0 0 48px; width: 48px; min-width: 48px; height: 48px; min-height: 48px; }
+  .nav-links a { min-height: 46px; }
+}
+@media (max-width: 480px) {
+  .nav { width: min(calc(100% - 20px),var(--max)); gap: 5px; padding: 6px 7px 6px 10px; }
+  .nav .brand { gap: 6px; font-size: .84rem; }
+  .nav .brand-mark { width: 25px; height: 25px; }
+  .nav .cta { min-height: 36px; padding: 0 8px; font-size: .74rem; }
+  .nav .nav-toggle { flex-basis: 42px; width: 42px; height: 42px; min-height: 42px; }
+  .nav .theme-toggle { flex-basis: 46px; width: 46px; min-width: 46px; height: 46px; min-height: 46px; }
+}
+@media (max-width: 370px) {
+  .nav .brand > span:last-child { font-size: .78rem; }
+  .nav .cta { font-size: .70rem; padding-inline: 7px; }
+  .nav .nav-toggle { flex-basis: 40px; width: 40px; height: 40px; min-height: 40px; }
+  .nav .theme-toggle { flex-basis: 44px; width: 44px; min-width: 44px; height: 44px; min-height: 44px; }
+}
+
+/* Subtle, consistent polish across interactive cards and controls. */
+.work-card, .sub .card, .sys-card, .analysis-poster, .game-card,
+.page-card, .piece, .about-copy, .contact-card, form {
+  transition: border-color .28s ease, box-shadow .32s ease, background-color .32s ease;
+}
+.tag { transition: color .22s ease, background .22s ease, border-color .22s ease, transform .22s ease; }
+.tag:hover { transform: translateY(-2px); border-color: rgba(var(--a),.58); background: rgba(var(--a),.15); }
+.copy-email, .back-to-top, .submit, .play-btn, .lb-btn { touch-action: manipulation; }
+.contact-links a { min-height: 40px; }
+::selection { color: #fff; background: rgba(var(--a),.58); }
+
+@media (hover: hover) and (pointer: fine) {
+  .work-card:hover, .analysis-poster:hover { border-color: rgba(var(--a),.52); }
+  .about-copy:hover, .contact-card:hover { border-color: rgba(var(--a),.30); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle, .theme-toggle::before, .theme-toggle::after, .tag,
+  .nav, .nav-links a, .work-card, .analysis-poster, .about-copy, .contact-card {
+    transition: none !important;
+  }
+}
+</style>
+
 </head>
 <body data-view="home">
   <a class="skip-link" href="#main">Skip to content</a>
