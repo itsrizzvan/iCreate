@@ -890,8 +890,7 @@ figcaption{font:500 .7rem var(--f-m)!important;letter-spacing:.14em!important}.s
 .scrub img.ok.on{opacity:1}
 .has-scrub.scrubbing .scrub img{filter:brightness(.95) saturate(1.06);transform:translate3d(var(--px,0px),0,0) scale(1.08)}
 .grid-art .card.has-scrub::before{display:none}
-.has-scrub p{transition:opacity .35s,translate .35s}
-.has-scrub.scrubbing p{opacity:0;translate:0 8px}
+.has-scrub p{text-shadow:0 1px 14px rgba(5,6,10,.85)}
 .sub .section-head h2,.home-head h2{width:fit-content;padding-bottom:.28em;background:linear-gradient(90deg,var(--accent),var(--accent-2)) no-repeat 0 100%/0% 3px;transition:background-size 1s .2s cubic-bezier(.65,0,.35,1)}
 .sub .section-head.in h2,.home-head.in h2{background-size:100% 3px}
 :is(.work-card,.sub .card,.analysis-poster,.art-tile,.game-card,.sys-card,.button,.cta):active{scale:.985}
@@ -2803,9 +2802,9 @@ var CFG=window.ART_CFG||{},CAN=CFG.resize!==false&&/^https?:$/.test(location.pro
 function abs(f,d){return new URL(d.split('/').map(encodeURIComponent).join('/')+encodeURIComponent(f),location.href).href}
 function urls(w){if(w.url)return[w.url];var o=abs(w.file,w.dir||CFG.artDir||'assets/art/');return CAN?['https://wsrv.nl/?url='+encodeURIComponent(o)+'&w=720&output=webp&q=72&we&maxage=31d',o]:[o]}
 function pick(l,max){if(l.length<=max)return l;var o=[];for(var i=0;i<max;i++)o.push(l[Math.round(i*(l.length-1)/(max-1))]);return o}
-function build(card,items){
+function build(card,items,all){
  if(!items||!items.length||card._sb)return;card._sb=1;
- var list=pick(items,12),imgs=[],cur=-1;
+ var list=all?items:pick(items,12),imgs=[],cur=-1;
  card.classList.add('has-scrub');
  var stack=document.createElement('div');stack.className='scrub';stack.setAttribute('aria-hidden','true');card.insertBefore(stack,card.firstChild);
  list.forEach(function(w){var im=new Image();im.alt='';im.decoding='async';im.draggable=false;stack.appendChild(im);imgs.push({el:im,w:w,set:false})});
@@ -2830,8 +2829,8 @@ function build(card,items){
 }
 function art(cat){return((window.ART_WORKS||{})[cat]||[]).filter(function(w){return w.file&&!w._gone})}
 function mixArt(){
- var ls=['characters','environments','props-assets'].map(function(c){return pick(art(c),4)}),out=[];
- for(var i=0;i<4;i++)ls.forEach(function(l){if(i<l.length)out.push(l[i])});
+ var out=[];
+ ['characters','props-assets','environments'].forEach(function(c){art(c).forEach(function(w){out.push(w)})});
  return out;
 }
 function systems(){
@@ -2846,8 +2845,8 @@ function init(){
  });
  document.querySelectorAll('.work-card').forEach(function(c){
   var h=c.getAttribute('href');
-  if(h==='#art')build(c,mixArt());
-  else if(h==='#game-systems')build(c,systems());
+  if(h==='#art')build(c,mixArt(),true);
+  else if(h==='#game-systems')build(c,systems(),true);
   else if(h==='#game-analysis-documentation')build(c,window.ANALYSIS_WORKS||[]);
  });
  document.querySelectorAll('#sys-grid .sys-card').forEach(function(c,i){
