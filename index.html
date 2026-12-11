@@ -1161,6 +1161,288 @@ html[data-theme="dark"] .theme-toggle { color: #f2d68f; background: rgba(20,25,4
   else mount();
 })();
 </script>
+<style id="light-theme-surface-polish">
+/* A cohesive light palette: warm paper, muted ink and soft elevated surfaces. */
+html[data-theme="light"] {
+  --bg: #f4f1e9;
+  --text: #30364a;
+  --muted: #687287;
+  --line: rgba(55, 65, 88, .16);
+  --surface: rgba(255, 253, 248, .82);
+  --surface-strong: rgba(255, 254, 250, .96);
+  --surface-soft: rgba(237, 238, 234, .82);
+  color-scheme: light;
+}
+html[data-theme="light"] body { color: var(--text); background: var(--bg); }
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3,
+html[data-theme="light"] h4,
+html[data-theme="light"] strong { color: var(--text); }
+
+/* Page sections and the glass navigation should blend with the daylight wash. */
+html[data-theme="light"] .home-section {
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(250,248,241,.42));
+  border-top-color: rgba(62,72,94,.12);
+}
+html[data-theme="light"] .nav {
+  background: rgba(255, 253, 248, .84);
+  border-color: rgba(65, 74, 94, .16);
+  box-shadow: 0 10px 34px rgba(68, 77, 96, .10), inset 0 1px rgba(255,255,255,.85);
+}
+html[data-theme="light"] .nav-links { color: #626d82; }
+html[data-theme="light"] .nav-links a { color: #626d82; }
+html[data-theme="light"] .nav-links a:hover,
+html[data-theme="light"] .nav-links a.is-active { color: #30364a; background: rgba(77,91,121,.09); }
+html[data-theme="light"] .nav-links a::after { background: linear-gradient(90deg, #7487b5, #c18c59); }
+html[data-theme="light"] .nav-links.is-open {
+  background: rgba(255,253,248,.98); border-color: rgba(65,74,94,.17);
+  box-shadow: 0 18px 44px rgba(68,77,96,.14);
+}
+html[data-theme="light"] .brand { color: #30364a; }
+html[data-theme="light"] .brand-mark { color: #fffdf8; box-shadow: 0 5px 15px rgba(var(--a),.22); }
+html[data-theme="light"] .cta { color: #fffdf8; background: #46536e; box-shadow: 0 4px 12px rgba(55,65,88,.12); }
+html[data-theme="light"] .cta:hover { color: #fff; background: #35425c; }
+html[data-theme="light"] .button {
+  color: #46516a; background: rgba(255,254,250,.74);
+  border-color: rgba(64,75,99,.19); box-shadow: 0 5px 18px rgba(65,75,96,.05);
+}
+html[data-theme="light"] .button:hover { color: #28334a; background: #fffefa; border-color: rgba(var(--a),.48); }
+html[data-theme="light"] .button.primary,
+html[data-theme="light"] .submit,
+html[data-theme="light"] .play-btn.primary {
+  color: #fff; background: linear-gradient(120deg, #667bab, #b18159);
+  box-shadow: 0 8px 22px rgba(91,105,143,.17);
+}
+html[data-theme="light"] .button.primary:hover,
+html[data-theme="light"] .submit:hover,
+html[data-theme="light"] .play-btn.primary:hover { color: #fff; filter: saturate(1.08) brightness(1.03); }
+
+/* Regular copy: replace the pale-on-dark colors that become washed out in daylight. */
+html[data-theme="light"] .home-lead,
+html[data-theme="light"] .about-copy p,
+html[data-theme="light"] .contact-card p,
+html[data-theme="light"] .work-text p,
+html[data-theme="light"] .sub .intro,
+html[data-theme="light"] .sub .lead,
+html[data-theme="light"] .study-head .lead,
+html[data-theme="light"] .gs-pitch,
+html[data-theme="light"] .game-card p,
+html[data-theme="light"] .tl-meta,
+html[data-theme="light"] .tl-stage,
+html[data-theme="light"] .lb-desc p,
+html[data-theme="light"] .lb-sub,
+html[data-theme="light"] .lb-tools,
+html[data-theme="light"] .download-line,
+html[data-theme="light"] .score-row,
+html[data-theme="light"] .analysis-copy,
+html[data-theme="light"] .analysis-focus,
+html[data-theme="light"] .analysis-speed-label,
+html[data-theme="light"] .contact-links,
+html[data-theme="light"] .edu-card p {
+  color: #59647a;
+}
+html[data-theme="light"] .tl-name,
+html[data-theme="light"] .work-text h3,
+html[data-theme="light"] .game-card h2,
+html[data-theme="light"] .lb-info h3,
+html[data-theme="light"] .analysis-copy h3 { color: #30364a; }
+html[data-theme="light"] .eyebrow,
+html[data-theme="light"] .work-kicker,
+html[data-theme="light"] .lb-kicker,
+html[data-theme="light"] .analysis-kicker { color: #6578a6; }
+html[data-theme="light"] .download-line a,
+html[data-theme="light"] .contact-links a:hover { color: #526b9a; }
+
+/* Elevation surfaces shared by about, contact, galleries, and playable-game panels. */
+html[data-theme="light"] .about-copy,
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] form,
+html[data-theme="light"] .sub .grid,
+html[data-theme="light"] .collage,
+html[data-theme="light"] .gallery,
+html[data-theme="light"] .page-card,
+html[data-theme="light"] .game-card,
+html[data-theme="light"] .work-item {
+  color: var(--text);
+  border-color: rgba(65,75,96,.15);
+  background: linear-gradient(145deg, rgba(255,254,250,.88), rgba(241,241,235,.78));
+  box-shadow: 0 14px 42px rgba(67,76,96,.075), inset 0 1px rgba(255,255,255,.78);
+}
+html[data-theme="light"] .about-copy,
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] form { -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+html[data-theme="light"] .game-card { box-shadow: 0 14px 38px rgba(67,76,96,.09); }
+html[data-theme="light"] .tag {
+  color: #4b5876; background: rgba(104,125,170,.10);
+  border-color: rgba(93,112,155,.23);
+}
+html[data-theme="light"] .crumb {
+  color: #5c6b8c; background: rgba(255,253,248,.76);
+  border: 1px solid rgba(65,75,96,.14); padding: 7px 11px;
+}
+html[data-theme="light"] .crumb:hover { color: #30364a; background: #fffefa; }
+
+/* Portfolio tiles: keep their color and geometry, but wash the old dark overlays into soft paper tones. */
+html[data-theme="light"] .work-card {
+  color: #30364a; border-color: rgba(65,75,96,.17);
+  background: linear-gradient(145deg,#f7f4eb,#e8edf0);
+  box-shadow: 0 14px 36px rgba(67,76,96,.10);
+}
+html[data-theme="light"] .work-card::before {
+  background: linear-gradient(145deg,rgba(255,253,246,.88),rgba(232,237,239,.86)), var(--image);
+  opacity: 1;
+}
+html[data-theme="light"] .work-card > .work-content::before {
+  background: linear-gradient(to bottom, rgba(255,253,246,.08), rgba(255,253,246,.90));
+}
+html[data-theme="light"] .work-card h3,
+html[data-theme="light"] .work-card p { color: #30394e; text-shadow: none; }
+html[data-theme="light"] .work-card:hover { border-color: rgba(var(--a),.38); box-shadow: 0 20px 46px rgba(67,76,96,.14); }
+html[data-theme="light"] .sub .card {
+  color: #30364a;
+  background: linear-gradient(145deg,rgba(255,253,247,.91),rgba(231,237,238,.88)), var(--art);
+  border-color: rgba(65,75,96,.16);
+  box-shadow: 0 10px 28px rgba(67,76,96,.07);
+}
+html[data-theme="light"] .sub .card::before,
+html[data-theme="light"] .grid-art .card::before {
+  background: repeating-linear-gradient(115deg,rgba(56,69,94,.035) 0 1px,transparent 1px 18px);
+}
+html[data-theme="light"] .sub .card h3,
+html[data-theme="light"] .sub .card p { color: #354058; }
+html[data-theme="light"] .sub .card p { opacity: .9; }
+html[data-theme="light"] .sys-card {
+  color: #30364a;
+  background: linear-gradient(145deg,rgba(255,253,247,.92),rgba(231,237,238,.89)), var(--art);
+  border-color: rgba(65,75,96,.17);
+  box-shadow: 0 13px 34px rgba(67,76,96,.10);
+}
+html[data-theme="light"] .sys-card::before { background: repeating-linear-gradient(115deg,rgba(56,69,94,.045) 0 1px,transparent 1px 18px); }
+html[data-theme="light"] .sys-card::after { background: linear-gradient(180deg,rgba(255,255,255,.06) 8%,rgba(255,253,247,.38) 48%,rgba(255,253,247,.96) 100%); }
+html[data-theme="light"] .sys-title { color: #30364a; }
+html[data-theme="light"] .sys-sub { color: #59647a; }
+html[data-theme="light"] .sys-card:hover { border-color: rgba(var(--a),.48); box-shadow: 0 18px 42px rgba(67,76,96,.14); }
+html[data-theme="light"] .work-item { overflow: hidden; }
+html[data-theme="light"] .work-visual { background-color: #e9e8e1; }
+
+/* If a tile uses a real scrub image, soften it and move the text gradient to a light caption wash. */
+html[data-theme="light"] .scrub::after {
+  background: linear-gradient(to bottom,rgba(255,253,246,.04),transparent 27%,transparent 43%,rgba(255,253,246,.94));
+}
+html[data-theme="light"] .scrub img { filter: brightness(1.08) saturate(.78); }
+html[data-theme="light"] .has-scrub.scrubbing .scrub img { filter: brightness(1.12) saturate(.9); }
+html[data-theme="light"] .has-scrub h3,
+html[data-theme="light"] .has-scrub p { color: #30394e; text-shadow: none; }
+
+/* Art and case-study frames retain the artwork, while their surrounding captions become light. */
+html[data-theme="light"] .piece { background: rgba(255,253,248,.88); border-color: rgba(65,75,96,.16); box-shadow: 0 10px 30px rgba(67,76,96,.07); }
+html[data-theme="light"] figcaption {
+  color: #46516a; background: rgba(255,253,248,.95); border-top-color: rgba(65,75,96,.13);
+}
+html[data-theme="light"] .page-card img { border-color: rgba(65,75,96,.15); background: #e8e9e5; }
+html[data-theme="light"] .art-tile { border-color: rgba(65,75,96,.18); box-shadow: 0 6px 20px rgba(67,76,96,.08); }
+
+/* Forms, game controls and small labels need their own surfaces too. */
+html[data-theme="light"] label { color: #657087; }
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: #30364a; background: rgba(255,254,250,.92);
+  border-color: rgba(65,75,96,.20); box-shadow: inset 0 1px 2px rgba(50,60,80,.035);
+}
+html[data-theme="light"] input:focus,
+html[data-theme="light"] textarea:focus,
+html[data-theme="light"] select:focus { border-color: rgba(var(--a),.58); box-shadow: 0 0 0 4px rgba(var(--a),.12); }
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder { color: #8992a3; }
+html[data-theme="light"] .play-btn { color: #354058; background: #e8eaf0; box-shadow: 0 3px 10px rgba(55,65,88,.08); }
+html[data-theme="light"] .arena {
+  border-color: rgba(65,75,96,.17);
+  background: linear-gradient(rgba(73,88,116,.075) 1px,transparent 1px),linear-gradient(90deg,rgba(73,88,116,.075) 1px,transparent 1px),rgba(255,254,250,.82);
+  background-size: 34px 34px;
+}
+html[data-theme="light"] .reaction-pad,
+html[data-theme="light"] .cps-pad.idle {
+  color: #56627a; background: rgba(255,254,250,.82); border-color: rgba(65,75,96,.17);
+}
+html[data-theme="light"] .tile { color: transparent; background: rgba(89,108,151,.10); border-color: rgba(65,75,96,.17); }
+html[data-theme="light"] .tile.revealed,
+html[data-theme="light"] .tile.matched { color: #28334a; background: linear-gradient(135deg,#bdcce5,#e5c9a6); }
+html[data-theme="light"] .copy-email {
+  color: #52658d; background: rgba(104,125,170,.10); border-color: rgba(93,112,155,.28);
+}
+html[data-theme="light"] .copy-email:hover { color: #fff; }
+
+/* Image/video viewers: readable information panels, clean borders and neutral media stages. */
+html[data-theme="light"] .lb-panel {
+  color: #30364a; background: rgba(250,249,244,.985);
+  border-color: rgba(65,75,96,.18); box-shadow: 0 28px 80px rgba(46,56,78,.24);
+}
+html[data-theme="light"] .lb-info { background: rgba(255,253,248,.92); border-left-color: rgba(65,75,96,.15); }
+html[data-theme="light"] .lb-cap,
+html[data-theme="light"] .lb-zoom {
+  color: #46516a; background: rgba(255,253,248,.92); border-color: rgba(65,75,96,.18);
+  box-shadow: 0 4px 14px rgba(50,60,80,.08);
+}
+html[data-theme="light"] .lb-btn { color: #39445f; background: rgba(255,253,248,.94); border-color: rgba(65,75,96,.18); }
+html[data-theme="light"] .lb-btn:hover { color: #28334a; background: #fffefa; }
+html[data-theme="light"] .lb-tools { border-bottom-color: rgba(65,75,96,.15); }
+html[data-theme="light"] .lb-link { color: #fff; }
+html[data-theme="light"] .lb-stage { background: linear-gradient(rgba(70,84,110,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(70,84,110,.045) 1px,transparent 1px),#e8e9e6; background-size: 48px 48px; }
+html[data-theme="light"] .vb-stage { background: #e3e5e7; }
+html[data-theme="light"] .analysis-panel {
+  color: #30364a; background: rgba(250,249,244,.99);
+  border-color: rgba(65,75,96,.18); box-shadow: 0 30px 88px rgba(46,56,78,.26);
+}
+html[data-theme="light"] .analysis-reading {
+  color: #30364a; border-left-color: rgba(65,75,96,.15);
+  background: radial-gradient(circle at 90% 0%,rgba(var(--a),.07),transparent 21rem),#fbfaf6;
+}
+html[data-theme="light"] .analysis-reading-head { border-bottom-color: rgba(65,75,96,.15); }
+html[data-theme="light"] .analysis-copy { color: #515d73; }
+html[data-theme="light"] .analysis-copy h3 { color: #30364a; }
+html[data-theme="light"] .analysis-genre { color: #4d5e7d; background: rgba(var(--a),.09); border-color: rgba(var(--a),.24); }
+html[data-theme="light"] .analysis-toggle {
+  color: #4a5670; background: rgba(91,108,145,.075); border-color: rgba(65,75,96,.18);
+}
+html[data-theme="light"] .analysis-toggle:hover { color: #30364a; background: rgba(var(--a),.13); }
+html[data-theme="light"] .analysis-speed-value { color: #6578a6; }
+html[data-theme="light"] .analysis-close { color: #46516a; background: rgba(255,253,248,.94); border-color: rgba(65,75,96,.18); }
+html[data-theme="light"] .analysis-empty { color: #687287; background: rgba(255,253,248,.78); border-color: rgba(65,75,96,.22); }
+html[data-theme="light"] .analysis-empty strong { color: #30364a; }
+html[data-theme="light"] .analysis-skeleton { background: linear-gradient(110deg,#eeece5 30%,#f8f6ef 50%,#eeece5 70%) 0 0/220% 100%; }
+html[data-theme="light"] .analysis-poster { border-color: rgba(65,75,96,.2); box-shadow: 0 12px 30px rgba(46,56,78,.14); }
+/* The poster itself is artwork: retain its dark lower caption fade for readable white title text. */
+html[data-theme="light"] .analysis-poster-action { color: rgba(255,255,255,.88); }
+
+/* Footer, toast, floating actions and navigation controls. */
+html[data-theme="light"] .footer { color: #687287; background: rgba(249,248,242,.88); border-top-color: rgba(65,75,96,.14); }
+html[data-theme="light"] .footer-name { color: #3d465e; }
+html[data-theme="light"] .back-to-top {
+  color: #4a5a7d; background: rgba(255,253,248,.92); border-color: rgba(93,112,155,.28);
+  box-shadow: 0 8px 26px rgba(55,65,88,.14);
+}
+html[data-theme="light"] .site-toast {
+  color: #3d465e; background: rgba(255,253,248,.98); border-color: rgba(65,75,96,.16);
+  box-shadow: 0 10px 30px rgba(55,65,88,.15);
+}
+html[data-theme="light"] .nav-toggle { color: #4b5876; background: rgba(255,253,248,.88); border-color: rgba(65,75,96,.18); }
+html[data-theme="light"] .theme-toggle { color: #8b682e; background: rgba(255,253,248,.92); border-color: rgba(120,96,54,.22); }
+
+/* Keep the actual video image itself neutral, regardless of the surrounding theme. */
+html[data-theme="light"] .analysis-media { background: #e3e5e7; }
+html[data-theme="light"] .analysis-media::after { color: rgba(255,255,255,.72); text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+@media (max-width: 860px) {
+  html[data-theme="light"] .nav-links { background: rgba(255,253,248,.98); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="light"] .work-card,
+  html[data-theme="light"] .sub .card,
+  html[data-theme="light"] .sys-card { transition: none !important; }
+}
+</style>
+
 </head>
 <body data-view="home">
   <a class="skip-link" href="#main">Skip to content</a>
